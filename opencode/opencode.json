@@ -1,0 +1,39 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "github-copilot/claude-opus-5",
+  "permissions": [
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "rm *", "effect": "ask" }
+  ],
+  "mcp": {
+    "servers": {
+      "stitch": {
+        "type": "remote",
+        "url": "https://stitch.googleapis.com/mcp",
+        "disabled": true,
+        "headers": {
+          "X-Goog-Api-Key": "{env:STITCH_API_KEY}"
+        }
+      }
+    }
+  },
+  "lsp": {
+    "jdtls": {
+      "disabled": true
+    },
+    "jdtls-lombok": {
+      "command": [
+        "{env:HOME}/.local/share/opencode/bin/jdtls/bin/jdtls",
+        "--jvm-arg=-javaagent:{env:HOME}/.local/share/java/lombok.jar",
+        "-configuration",
+        "{env:HOME}/.local/share/opencode/bin/jdtls/config_linux",
+        "-data",
+        "/tmp/opencode-jdtls-data"
+      ],
+      "extensions": [
+        ".java"
+      ]
+    }
+  },
+  "plugins": ["@dietrichgebert/ponytail"]
+}
