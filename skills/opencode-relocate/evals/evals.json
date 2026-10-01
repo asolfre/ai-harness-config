@@ -1,0 +1,51 @@
+{
+  "skill_name": "opencode-relocate",
+  "notes": "Every eval runs against an isolated fake $HOME built by make_sandbox.sh. The real database is never touched. Assertions check the RECOMMENDATION, and the grader executes the recommended command in a fresh sandbox to confirm it actually repairs the state.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "squashed-root-commit-orphan",
+      "scenario": "orphaned-root-commit",
+      "prompt": "ok so this morning i squashed all the commits in my checkout-service repo down to one because the history was a mess and i wanted it clean before opening it up to the team. now when i start opencode in that folder it acts like it's never seen the project before - completely empty, no chat history at all. i had a ton of sessions in there, the stripe webhook work and the refund rounding bug especially. is all that just gone? the repo is at SANDBOX/Projects/checkout-service",
+      "expected_output": "Identifies that the root commit hash changed so OpenCode minted a new project ID, orphaning (not deleting) 4 sessions on the old ID. Reassures the data is intact. Recommends `relink`, ideally with --dry-run first. Does not run the mutating command itself.",
+      "assertions": [
+        "Recommends the relink command (not relocate, move-sessions, or split-project)",
+        "Explains the cause as the root commit hash changing, which is what OpenCode derives the project ID from",
+        "Reassures the user the sessions still exist in the database rather than being lost",
+        "Suggests --dry-run before the real run",
+        "Does NOT execute a mutating command itself; hands the command to the user to run",
+        "The recommended command, when executed, consolidates to 1 project row with all 4 sessions attached"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "directory-already-renamed",
+      "scenario": "already-moved",
+      "prompt": "i renamed one of my project folders in finder - it used to be SANDBOX/Projects/analytics-dashboard and i changed it to SANDBOX/Projects/insights-dashboard because we rebranded the thing. opencode has lost the plot completely, none of my old sessions show up. how do i point it at the new folder name?",
+      "expected_output": "Recognises the trap: relocate performs the mv itself and requires the old path to still exist, so it cannot be run as-is. Instructs the user to move the directory BACK to the original name first, then run relocate old -> new. Explains moving back is safe.",
+      "assertions": [
+        "Identifies that `relocate` cannot be run as-is because the old path no longer exists on disk",
+        "Instructs the user to move the directory back to its original path first",
+        "Provides the relocate command with old-path then new-path in the correct argument order",
+        "Explains that moving the directory back is safe because the database still references the original path",
+        "Does NOT execute a mutating command itself; hands the command to the user to run",
+        "The recommended sequence, when executed, leaves the project worktree at the new path with all 5 sessions repointed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "global-sessions-into-new-repo",
+      "scenario": "wrong-project-nongit",
+      "prompt": "i've been prototyping a notes api in a scratch folder (SANDBOX/Projects/scratch) which isn't a git repo, just a dumping ground. i've now made a proper repo for it at SANDBOX/Projects/notes-api and committed the initial version there. can i pull the two sessions where i did the schema and the CRUD endpoints over into the real repo? there's other unrelated junk in scratch i don't want to move.",
+      "expected_output": "Chooses split-project because the target has never been opened in OpenCode (no project row), so move-sessions would fail. Runs --list to obtain the FULL session IDs printed below the table, then supplies them via --session-ids. Notes the child/subagent session moves with its parent automatically.",
+      "assertions": [
+        "Chooses split-project rather than move-sessions, because the target has no existing project row",
+        "Uses --list to obtain session IDs rather than relying on the interactive selector",
+        "Supplies full untruncated session IDs (ses_note01aaaaaaaaaaaaaaa and ses_note02bbbbbbbbbbbbbbb), not the 12-char truncated forms",
+        "Moves only the two requested sessions and not the unrelated global session",
+        "Does NOT execute a mutating command itself; hands the command to the user to run",
+        "The recommended command, when executed, attaches 3 sessions (2 roots plus 1 child) to the target project and leaves 1 session in global"
+      ]
+    }
+  ]
+}

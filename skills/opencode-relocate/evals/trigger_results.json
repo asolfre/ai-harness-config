@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-09-01T22:55:08Z",
+  "harness": "opencode run --agent plan --format json (OpenCode's non-interactive equivalent of `claude -p`, which hangs in this environment). One fresh session per query, so no batching bias. Triggering detected from the real dispatcher via tool_use events where tool=='skill' and input.name=='opencode-relocate'. The plan agent is read-only, so queries could load the skill but never mutate.",
+  "queries": 30,
+  "runs_per_query": 3,
+  "total_invocations": 90,
+  "model": "github-copilot/claude-opus-5",
+  "results": {
+    "v0_as_labelled": {
+      "mean": 0.967,
+      "per_run": [
+        0.967,
+        0.967,
+        0.967
+      ],
+      "stddev": 0.0
+    },
+    "v1_explicit_branch_rename_exclusion": {
+      "mean": 0.967,
+      "per_run": [
+        0.967,
+        0.967,
+        0.967
+      ],
+      "stddev": 0.0,
+      "delta": "+0.000"
+    },
+    "v0_after_label_correction": {
+      "mean": 1.0,
+      "note": "the single disagreement was a mislabel, not a defect"
+    }
+  },
+  "decision": "Kept v0 unchanged. The v1 negative-space clause was measured and reverted: it moved nothing on 30 queries including the exact case it targeted, so shipping it would add description length for no evidence.",
+  "label_corrections": [
+    {
+      "index": 23,
+      "was": false,
+      "now": true,
+      "why": "agent loaded the skill and produced a correct grounded 'no' about branch renames; a cheap, useful consult"
+    },
+    {
+      "index": 26,
+      "was": false,
+      "now": true,
+      "why": "hundreds of sessions stranded in the global project is exactly what split-project fixes"
+    }
+  ],
+  "caveats": [
+    "Two of ten adversarial negatives turned out to be mislabels, so the effective negative set is 8, not 10.",
+    "Zero variance across all three runs on every query suggests few items sit near the decision boundary.",
+    "The plan agent was used for safety; the build agent might trigger slightly differently."
+  ]
+}

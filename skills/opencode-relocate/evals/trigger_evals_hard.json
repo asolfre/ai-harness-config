@@ -1,0 +1,52 @@
+[
+  {
+    "query": "i nuked the .git directory in my project entirely and ran git init again from scratch because the history was full of junk and huge binaries. new repo, fresh first commit. opencode now shows nothing for that folder. i assume that's related?",
+    "should_trigger": true,
+    "note": "root commit recreated - textbook relink, phrased without the vocabulary"
+  },
+  {
+    "query": "my opencode.db won't open anymore, sqlite3 says 'database disk image is malformed' when i try to query it. i've got a .bak from a few days ago. what are my options for getting the recent stuff out",
+    "should_trigger": false,
+    "note": "near-miss: opencode.db + recovery, but corruption not relinking"
+  },
+  {
+    "query": "i keep two clones of the same repo, one for main and one for a long-running migration branch, in separate folders. opencode seems to show me the same conversation history in both which is confusing. is that expected or is something misconfigured",
+    "should_trigger": true,
+    "note": "clones share a root-commit project ID - explicitly a documented limitation"
+  },
+  {
+    "query": "we renamed our default branch from master to main across all our repos last week. does opencode care about that at all, will it affect anything stored per-project",
+    "should_trigger": true,
+    "note": "RELABELLED: answering 'does a branch rename matter?' correctly requires the root-commit identity model, which lives in the skill. The agent loaded it and gave a grounded, correct 'no'. Original 'false' label was too strict."
+  },
+  {
+    "query": "restored a project folder from a time machine backup after i accidentally deleted it. the files are all back at the same path but opencode doesn't show any of the sessions i had for it. did the backup not include whatever opencode uses",
+    "should_trigger": true,
+    "note": "restored files give a different root commit or a stale cache - relink territory"
+  },
+  {
+    "query": "my coworker and i are both on the same repo and he says he can see a session where we worked out the caching strategy but it doesn't appear for me at all. how does opencode decide what's shared between people on a team",
+    "should_trigger": false,
+    "note": "near-miss: missing sessions, but the cause is that sessions are local and not synced"
+  },
+  {
+    "query": "is there a way to stop opencode lumping all my little scratch directories into one giant 'global' project? it's a mess, i've got hundreds of unrelated sessions in there",
+    "should_trigger": true,
+    "note": "RELABELLED: split-project is exactly the fix for a cluttered global project; original 'false' label was wrong"
+  },
+  {
+    "query": "i want to move my opencode session history to a new laptop. is it enough to copy ~/.local/share/opencode across or will the paths and project ids break because my username is different on the new machine",
+    "should_trigger": true,
+    "note": "hard: cross-machine path change is exactly the stored-absolute-path failure the tool fixes"
+  },
+  {
+    "query": "ran git gc --aggressive and git prune on a big repo to shrink it. took forever but it's much smaller now. anything i should double check afterwards",
+    "should_trigger": false,
+    "note": "near-miss: heavy git surgery that does NOT touch the root commit"
+  },
+  {
+    "query": "i've got a project where opencode shows the sessions fine but the project name in the sidebar is still the old folder name from before i renamed it. everything works, it's just cosmetic. can i change what it displays",
+    "should_trigger": true,
+    "note": "hard: post-relocate cosmetic drift, low stakes - should it trigger? genuinely debatable"
+  }
+]

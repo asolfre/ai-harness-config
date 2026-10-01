@@ -1,0 +1,162 @@
+[
+  {
+    "query": "ok i finally cleaned up the git history on our payments repo this morning - squashed like 200 commits down to one so it looks presentable before we open source it. now opencode opens that folder like it's never seen it before, totally blank, and i've lost weeks of chat history in there. can i get it back or is it gone",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "renamed a folder in finder from ~/code/analytics-dash to ~/code/insights-dash because marketing rebranded the product, and now opencode doesn't show any of my old conversations for it. how do i tell it about the new name",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "i moved all my projects off the internal SSD onto an external drive to free up space (/Volumes/Work/repos now instead of ~/repos) and opencode has lost every session for all of them. is there a way to update the paths in bulk or do i have to redo them one at a time",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "been hacking on a new cli in ~/tmp/scratch for a couple weeks, no git, just messing around. finally made it a real repo at ~/code/dispatch-cli. is there any way to bring the opencode sessions from the scratch folder across so i keep the context, or do i start fresh",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "we split our monorepo into three services last sprint and i want the opencode conversation history for the billing work to follow the new billing-service repo instead of sitting in the old monorepo. possible?",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "weird one - opencode is showing what looks like two copies of the same project in my recents. one has all my history and one is empty. i think this started after i did a git rebase --root last week. which one is real",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "can you run opencode-relocate relink on ~/Projects/api-gateway for me, i reset the initial commit there yesterday",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "i've been doing all this work in the wrong directory like an idiot - i was in ~/code/frontend but it should have been ~/code/web-client, they're separate repos. the last 6 or 7 opencode sessions are attached to the wrong one. can they be reassigned",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "poking around in ~/.local/share/opencode/opencode.db and i see the session table has a project_id column pointing at an id that doesn't exist in the project table anymore. what generates those ids and how do i fix the dangling ones",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "ran git filter-branch to strip a committed .env out of the whole history of my repo. worked fine, secret's gone, but opencode now treats the repo as brand new and none of my previous sessions show up in it. did filter-branch break something in opencode",
+    "should_trigger": true,
+    "set": "standard"
+  },
+  {
+    "query": "i squashed a bunch of commits on my feature branch and realised i deleted a config file i still needed in one of them. is there any way to recover it from the old commits, i think they're unreachable now",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "how do i share an opencode session with a coworker? want to send my teammate the conversation where we debugged the auth flow so she can pick it up",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "moved my whole dev setup to a new macbook and copied the repos over with rsync. node_modules is throwing native module errors everywhere and my python venvs are all pointing at the old paths. what's the cleanest way to fix",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "my ~/.local/share/opencode directory is 2.3gb which seems insane. what's taking up all that space and is it safe to delete old sessions i don't need anymore",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "did a rebase that went sideways and now my main branch is missing about 4 commits worth of work. reflog shows them but i'm nervous about doing this wrong - what's the safe way to get main back to where it was",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "opencode keeps compacting the conversation right when i'm in the middle of something and then loses the thread of what we were doing. is there a way to raise the context limit or stop it auto-compacting",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "renamed a project folder and now vscode's workspace file is broken - the folder paths in the .code-workspace all point at the old name and my launch configs don't work. what do i need to update",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "how does opencode pick which model to use? i've got an opencode.json in one project that i think is overriding my global config but i'm not sure which one wins",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "need a launchd plist or cron job that backs up a sqlite db to a timestamped file every night and keeps the last 14. the db is around 2gb so i'd rather it not block for ages, does sqlite have a proper backup command",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "i want to split our monorepo into two separate repos but keep the commit history for each part. i've read about git filter-repo and git subtree split and i'm not sure which is the right tool here",
+    "should_trigger": false,
+    "set": "standard"
+  },
+  {
+    "query": "i nuked the .git directory in my project entirely and ran git init again from scratch because the history was full of junk and huge binaries. new repo, fresh first commit. opencode now shows nothing for that folder. i assume that's related?",
+    "should_trigger": true,
+    "note": "root commit recreated - textbook relink, phrased without the vocabulary",
+    "set": "hard"
+  },
+  {
+    "query": "my opencode.db won't open anymore, sqlite3 says 'database disk image is malformed' when i try to query it. i've got a .bak from a few days ago. what are my options for getting the recent stuff out",
+    "should_trigger": false,
+    "note": "near-miss: opencode.db + recovery, but corruption not relinking",
+    "set": "hard"
+  },
+  {
+    "query": "i keep two clones of the same repo, one for main and one for a long-running migration branch, in separate folders. opencode seems to show me the same conversation history in both which is confusing. is that expected or is something misconfigured",
+    "should_trigger": true,
+    "note": "clones share a root-commit project ID - explicitly a documented limitation",
+    "set": "hard"
+  },
+  {
+    "query": "we renamed our default branch from master to main across all our repos last week. does opencode care about that at all, will it affect anything stored per-project",
+    "should_trigger": true,
+    "note": "RELABELLED: answering 'does a branch rename matter?' correctly requires the root-commit identity model, which lives in the skill. The agent loaded it and gave a grounded, correct 'no'. Original 'false' label was too strict.",
+    "set": "hard"
+  },
+  {
+    "query": "restored a project folder from a time machine backup after i accidentally deleted it. the files are all back at the same path but opencode doesn't show any of the sessions i had for it. did the backup not include whatever opencode uses",
+    "should_trigger": true,
+    "note": "restored files give a different root commit or a stale cache - relink territory",
+    "set": "hard"
+  },
+  {
+    "query": "my coworker and i are both on the same repo and he says he can see a session where we worked out the caching strategy but it doesn't appear for me at all. how does opencode decide what's shared between people on a team",
+    "should_trigger": false,
+    "note": "near-miss: missing sessions, but the cause is that sessions are local and not synced",
+    "set": "hard"
+  },
+  {
+    "query": "is there a way to stop opencode lumping all my little scratch directories into one giant 'global' project? it's a mess, i've got hundreds of unrelated sessions in there",
+    "should_trigger": true,
+    "note": "RELABELLED: split-project is exactly the fix for a cluttered global project; original 'false' label was wrong",
+    "set": "hard"
+  },
+  {
+    "query": "i want to move my opencode session history to a new laptop. is it enough to copy ~/.local/share/opencode across or will the paths and project ids break because my username is different on the new machine",
+    "should_trigger": true,
+    "note": "hard: cross-machine path change is exactly the stored-absolute-path failure the tool fixes",
+    "set": "hard"
+  },
+  {
+    "query": "ran git gc --aggressive and git prune on a big repo to shrink it. took forever but it's much smaller now. anything i should double check afterwards",
+    "should_trigger": false,
+    "note": "near-miss: heavy git surgery that does NOT touch the root commit",
+    "set": "hard"
+  },
+  {
+    "query": "i've got a project where opencode shows the sessions fine but the project name in the sidebar is still the old folder name from before i renamed it. everything works, it's just cosmetic. can i change what it displays",
+    "should_trigger": true,
+    "note": "hard: post-relocate cosmetic drift, low stakes - should it trigger? genuinely debatable",
+    "set": "hard"
+  }
+]
