@@ -1,0 +1,11 @@
+*.iml
+/.idea
+.DS_Store
+__pycache__/
+local/share/opencode/opencode.db*
+local/share/opencode/auth.json
+local/share/opencode/account.json
+openchamber/github-auth.json
+openchamber/remote-clients.json
+openchamber/git-identities.json
+skills/*-workspace/
