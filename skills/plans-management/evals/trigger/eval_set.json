@@ -1,0 +1,22 @@
+[
+  {"query": "Review current develop status including latest PRs merged. Then make sure the pending plans and pending tickets are still accurate and do not need updates", "should_trigger": true},
+  {"query": "seems merged. do we need to update any agents.md or plan files?", "should_trigger": true},
+  {"query": "where do we have the story to prevent unauthorized writes to the admin API? as a draft?", "should_trigger": true},
+  {"query": "what are the tickets we have already opened/updated. show the full links", "should_trigger": true},
+  {"query": "recheck the plans status against jira and code", "should_trigger": true},
+  {"query": "review staleness of the plan at plans/plan-export-retry.md", "should_trigger": true},
+  {"query": "plan sorting the plan, ticket and comment files at the root into the plans folder. do not move anything yet, just print me how the folder structure will look", "should_trigger": true},
+  {"query": "set up the plans folder in this new workspace the same way as in my other project", "should_trigger": true},
+  {"query": "I filed ticket-export-retry.md as ABC-412, move it where it belongs", "should_trigger": true},
+  {"query": "before drafting the spike on migrating data into the new environments, check whether a draft or a ticket already exists", "should_trigger": true},
+  {"query": "plan the implementation of ABC-123, read the comments too", "should_trigger": false},
+  {"query": "challenge the plan in plans/ABC-123-plan-export-retry.md", "should_trigger": false},
+  {"query": "implement the approved plan on a new branch and commit, do not push", "should_trigger": false},
+  {"query": "run the regression tests and fill the verification table before I open the PR", "should_trigger": false},
+  {"query": "file the draft plans/jira-tickets/pending/ticket-export-retry.md as a Bug in Jira", "should_trigger": false},
+  {"query": "write up the login timeout as a Jira bug with steps to reproduce and the expected behaviour", "should_trigger": false},
+  {"query": "review PR #42 in example-org/export-service", "should_trigger": false},
+  {"query": "post comments C1 and C3 to my pending review on PR #42", "should_trigger": false},
+  {"query": "transition ABC-123 to In Progress and assign it to me", "should_trigger": false},
+  {"query": "list the open bugs in project ABC created this week with acli", "should_trigger": false}
+]

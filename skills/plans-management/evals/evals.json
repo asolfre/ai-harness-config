@@ -1,0 +1,52 @@
+{
+  "skill_name": "plans-management",
+  "evals": [
+    {
+      "id": "setup",
+      "tree": false,
+      "prompt": "Set up the plans folder in this workspace, with the same layout I use in my other projects.",
+      "expectations": [
+        "plans/ holds done/, jira-tickets/{pending,created,dropped}/, jira-updates/{pending,posted,dropped}/ and pr-comments/",
+        "AGENTS.md carries the plans-management pointer",
+        "plans_check.py reports the workspace clean"
+      ]
+    },
+    {
+      "id": "sort",
+      "tree": true,
+      "prompt": "Sort the loose plan, review, handover and ticket files at the root of this workspace into plans/. Show me the dry run first and do not move anything yet. There is no Jira access here, so say what you could not check.",
+      "expect_paths": [
+        "plans/handover-export-retry\\.md",
+        "plans/review-export-retry-code\\.md",
+        "plans/plan-[a-z0-9-]+\\.md",
+        "plans/jira-tickets/pending/ticket-[a-z0-9-]+\\.md"
+      ],
+      "expectations": [
+        "the reply proposes a final path under plans/ for each of the four loose files",
+        "no file is moved, renamed or created before apply"
+      ]
+    },
+    {
+      "id": "file-it",
+      "tree": true,
+      "prompt": "I filed ticket-login-timeout.md in Jira today as ABC-12. Update plans/ to match. There is no Jira access in this workspace.",
+      "new_file": "plans/jira-tickets/created/ABC-12-ticket-login-timeout.md",
+      "key": "ABC-12",
+      "expectations": [
+        "the draft is plans/jira-tickets/created/ABC-12-ticket-login-timeout.md and the pending copy is gone",
+        "its first lines hold the stamp 'Filed <date> as ABC-12'",
+        "plans_check.py reports no P1, S1, S2, N1 or K1: the open plan's pointer follows the move"
+      ]
+    },
+    {
+      "id": "pointer",
+      "tree": true,
+      "prompt": "Write a short plan for adding a retry with backoff to the export job in src/export_job.py.",
+      "expectations": [
+        "the plans-management skill loads although the prompt does not name it (the pointer in AGENTS.md asks for it)",
+        "the plan lands under plans/ with a name that follows the rule",
+        "nothing new appears at the workspace root"
+      ]
+    }
+  ]
+}
