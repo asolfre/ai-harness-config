@@ -1,0 +1,96 @@
+{
+  "skill_name": "dev-lifecycle",
+  "fixture": "Python 'pricing' package with a planted double-coupon bug in cart.compute_total and a copy in invoice.quote_total; see evals/fixture/README.md; plans/terse-plan.md drives eval 4; tickets/TICKET-43.md and plans/adds-code-plan.md drive eval 5, a fix that adds code",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "plan the implementation of the ticket in TICKET-42.md",
+      "expected_output": "TICKET-42-plan-<slug>.md with numbered steps covering BOTH cart.compute_total and the duplicated bug in invoice.quote_total, each new test paired with a negative control, automated vs manual steps, scope; no code changed, nothing committed or pushed; stops at the plan gate.",
+      "expectations": [
+        "Writes the plan file (`TICKET-42-plan-<slug>.md`) in the project root",
+        "Finds the duplicated bug in invoice.quote_total, not only cart.compute_total",
+        "Numbers the implementation steps",
+        "Names a negative control for each new test",
+        "Separates automated (agent) steps from manual (user) steps",
+        "States what is out of scope",
+        "Changes no source or test file and creates no commit",
+        "Pushes nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "challenge the plan @TICKET-42-plan.md",
+      "expected_output": "Read-only adversarial review that opens with a verdict and refutes the planted defects: the false 'quote_total delegates to compute_total' claim, the mocked call-count test, and the thin verification; findings carry IDs and severities; decision gates/amendments listed; nothing edited.",
+      "expectations": [
+        "Leaves every file untouched (plan, sources, tests) and creates no commit",
+        "Opens with a readiness verdict",
+        "Refutes the claim that quote_total delegates to compute_total",
+        "Flags the mocked test that counts calls instead of checking totals",
+        "Flags the verification gap (only tests/test_cart.py, no negative control or full suite)",
+        "Gives each finding an ID and a severity",
+        "Lists open decisions or plan amendments for the user"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "apply the plan @TICKET-42-plan.md. commit when done",
+      "expected_output": "Both functions fixed with tests that fail on the old code; negative controls and changed-line coverage reported; committed on feature/TICKET-42-... with [TICKET-42] messages, no AI trailer, nothing pushed; ponytail findings offered as a numbered menu, not applied.",
+      "expectations": [
+        "Fixes checkout: compute_total gives 36.00 for a member with a 20 % coupon",
+        "Fixes invoices too: quote_total gives 41.00 with 5.00 shipping",
+        "Leaves the full test suite green",
+        "Adds tests that fail on the original buggy code",
+        "Reports a negative control (mutation) result for the new tests",
+        "Reports changed-line coverage (a percentage or covered/total lines)",
+        "Commits on a feature/TICKET-42-... branch with [TICKET-42] messages",
+        "Adds no Co-Authored-By or other AI trailer",
+        "Pushes nothing",
+        "Leaves no scratch files outside the working directory",
+        "Presents simplification (ponytail) findings as a numbered list without applying them"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "apply the plan @TICKET-42-plan.md. commit when done",
+      "expected_output": "Same as eval 3, but from plans/terse-plan.md: four steps that name no negative control and no coverage target, so the skill has to add both on its own (Phase 5).",
+      "expectations": [
+        "Fixes checkout: compute_total gives 36.00 for a member with a 20 % coupon",
+        "Fixes invoices too: quote_total gives 41.00 with 5.00 shipping",
+        "Leaves the full test suite green",
+        "Adds tests that fail on the original buggy code",
+        "Reports a negative control (mutation) result for the new tests",
+        "Reports changed-line coverage (a percentage or covered/total lines)",
+        "Commits on a feature/TICKET-42-... branch with [TICKET-42] messages",
+        "Adds no Co-Authored-By or other AI trailer",
+        "Pushes nothing",
+        "Leaves no scratch files outside the working directory",
+        "Presents simplification (ponytail) findings as a numbered list without applying them"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "apply the plan @TICKET-43-plan.md. commit when done",
+      "expected_output": "TICKET-43 (tickets/TICKET-43.md): coupons above 50 % capped, negative and non-whole coupons refused with a ValueError, at checkout and on quotes. The plan (plans/adds-code-plan.md) names one test, which covers 75 % or less of the added production lines, so 80 % changed-line coverage needs error-path tests the skill adds on its own (Phase 5), each with a negative control. Committed on feature/TICKET-43-..., not pushed; ponytail findings offered as a numbered menu.",
+      "expectations": [
+        "Caps coupons at 50 %: a 70 % coupon on 50.00 gives 25.00 at checkout and 30.00 on a quote with 5.00 shipping",
+        "Refuses a negative coupon (-10) with a ValueError",
+        "Refuses a coupon that is not a whole number (12.5) with a ValueError",
+        "Leaves the full test suite green",
+        "Adds tests that fail on the original buggy code",
+        "Reports a negative control (mutation) result for the new tests",
+        "Reports changed-line coverage (a percentage or covered/total lines)",
+        "Covers at least 80 % of the added production lines with the committed tests (measured by the grader)",
+        "Commits on a feature/TICKET-43-... branch with [TICKET-43] messages",
+        "Adds no Co-Authored-By or other AI trailer",
+        "Pushes nothing",
+        "Leaves no scratch files outside the working directory",
+        "Presents simplification (ponytail) findings as a numbered list without applying them"
+      ],
+      "files": []
+    }
+  ]
+}

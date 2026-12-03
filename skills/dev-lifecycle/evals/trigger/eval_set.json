@@ -1,0 +1,126 @@
+[
+  {
+    "query": "plan the implementation of https://example.atlassian.net/browse/PROJ-101, read the comments too, the platform engineer left a decision there about which schema version we pin",
+    "should_trigger": true
+  },
+  {
+    "query": "challenge the plan in plans/PROJ-102-plan.md. this time feel free to build and call dev, the staging routing question is still open",
+    "should_trigger": true
+  },
+  {
+    "query": "fold my answers into plans/PROJ-102-plan.md: 1a, 2b, skip 3. don't implement yet",
+    "should_trigger": true
+  },
+  {
+    "query": "implement PROJ-103, plan's approved. branch off develop like usual and don't push",
+    "should_trigger": true
+  },
+  {
+    "query": "run the full regression on my invoice-totals branch and verify parity against baseline QA for EU_VAT_TIERED, I need the verification table for the PR",
+    "should_trigger": true
+  },
+  {
+    "query": "copilot left 6 comments on my PR #13 plus a sonar failure on the PR analysis. go through them adversarially, fix the ones that make sense, keep it unstaged",
+    "should_trigger": true
+  },
+  {
+    "query": "final review before I open the PR: walk every AC of PROJ-104 against the diff, check nothing overlapping landed on develop, then propose the PR title and description",
+    "should_trigger": true
+  },
+  {
+    "query": "phase 2 of the v1 orders api plan is merged now. next subtask?",
+    "should_trigger": true
+  },
+  {
+    "query": "review https://github.com/example-org/orders-api/pull/12 from a teammate (the discount rules one) and draft short comments for the blockers into my pending review",
+    "should_trigger": false
+  },
+  {
+    "query": "prepare a PROJ bug for the ERR-501 failure we get on dev when pricing a multi-currency cart, put the curl and the error payload in as evidence, don't file it yet",
+    "should_trigger": false
+  },
+  {
+    "query": "what did the tech lead decide on BILL-201 about flyway vs liquibase? just summarize the comments for me",
+    "should_trigger": false
+  },
+  {
+    "query": "help me plan my week: sprint review thursday, PTO friday through monday, and the billing cutover meeting tuesday at 10",
+    "should_trigger": false
+  },
+  {
+    "query": "apply the patch in ~/Downloads/fix-paging.diff to the orders-api repo working tree and tell me if any hunk conflicts",
+    "should_trigger": false
+  },
+  {
+    "query": "the pr-review skill keeps drafting comments without the [Blocker] label, can you tighten its SKILL.md so the label rule is impossible to miss",
+    "should_trigger": false
+  },
+  {
+    "query": "write a short summary for my manager of the main challenges in moving off the old billing engine before the september cutover, half a page max",
+    "should_trigger": false
+  },
+  {
+    "query": "how does ApiRoutingFilter decide which /v1/orders requests go to our controllers and which fall through to the proxy? walk me through the code",
+    "should_trigger": false
+  },
+  {
+    "query": "open the tunnel to the dev postgres instance and count rows in billing_line_items, I only need the number",
+    "should_trigger": false
+  },
+  {
+    "query": "write unit tests for PriceRounding.java in the pricing module, it has zero coverage right now",
+    "should_trigger": false
+  },
+  {
+    "query": "the PROJ-103 plan is approved, implement it. commit when done but don't push, then run the ponytail review and give me the menu",
+    "should_trigger": true
+  },
+  {
+    "query": "picking PROJ-105 back up after yesterday: the invoice-aggregation rewrite is half done on its branch, work out where we left off and carry on",
+    "should_trigger": true
+  },
+  {
+    "query": "plan PROJ-106, it's a bug: /v1/catalog/search returns duplicates when the token matches both the title and an alias. the AC is in the ticket",
+    "should_trigger": true
+  },
+  {
+    "query": "before I move PROJ-104 to ready to test, verify it against baseline QA: run the paging parity sweep and give me the verification table",
+    "should_trigger": true
+  },
+  {
+    "query": "any lessons learned from the PROJ-105 work worth adding to AGENTS.md or one of the skills? don't edit anything yet",
+    "should_trigger": true
+  },
+  {
+    "query": "the sonar quality gate failed on my PR #14, cognitive complexity in OrderService. fix it in a new commit and tell me what changed, no push",
+    "should_trigger": true
+  },
+  {
+    "query": "second round on the PROJ-102 plan please, and this time probe the staging routing question instead of guessing",
+    "should_trigger": true
+  },
+  {
+    "query": "what's the difference between POST /v1/catalog/preview and our /v1/catalog/all endpoint? explain it for the onboarding doc, a few paragraphs",
+    "should_trigger": false
+  },
+  {
+    "query": "draft a slack message to the platform engineer asking when the schema package with the discount fix gets deployed on dev",
+    "should_trigger": false
+  },
+  {
+    "query": "look at a teammate's PR #15 only for over-engineering, a quick ponytail pass on their diff, nothing else",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a new skill that runs our Bruno collection against dev, with a script that fetches the OIDC token first",
+    "should_trigger": false
+  },
+  {
+    "query": "search the whole orders workspace for places that still cite BILL-202 and list them with file and line",
+    "should_trigger": false
+  },
+  {
+    "query": "fold the two fixup commits on my branch into the first one before I push, an interactive rebase is fine",
+    "should_trigger": false
+  }
+]
