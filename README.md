@@ -1,2 +1,3 @@
 # ai-harness-config
-My AI dev harness config: opencode + openchamber settings, skills, commands, and install scripts.
+
+Global AI dev harness config for OpenCode, Claude Code, and Antigravity: generic skills, slash commands, plugin/skill installers, and environment checks.
